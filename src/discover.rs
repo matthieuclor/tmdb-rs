@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::Serialize;
+use time::Date;
 
 use crate::{Client, Error, MovieSummary, Page, TvSummary};
 
@@ -31,16 +31,16 @@ pub struct MovieDiscover {
         rename = "primary_release_date.gte",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_release_date_gte: Option<NaiveDate>,
+    pub primary_release_date_gte: Option<Date>,
     #[serde(
         rename = "primary_release_date.lte",
         skip_serializing_if = "Option::is_none"
     )]
-    pub primary_release_date_lte: Option<NaiveDate>,
+    pub primary_release_date_lte: Option<Date>,
     #[serde(rename = "release_date.gte", skip_serializing_if = "Option::is_none")]
-    pub release_date_gte: Option<NaiveDate>,
+    pub release_date_gte: Option<Date>,
     #[serde(rename = "release_date.lte", skip_serializing_if = "Option::is_none")]
-    pub release_date_lte: Option<NaiveDate>,
+    pub release_date_lte: Option<Date>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub with_release_type: Option<String>,
     #[serde(rename = "vote_average.gte", skip_serializing_if = "Option::is_none")]
@@ -102,15 +102,15 @@ pub struct TvDiscover {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub screened_theatrically: Option<bool>,
     #[serde(rename = "air_date.gte", skip_serializing_if = "Option::is_none")]
-    pub air_date_gte: Option<NaiveDate>,
+    pub air_date_gte: Option<Date>,
     #[serde(rename = "air_date.lte", skip_serializing_if = "Option::is_none")]
-    pub air_date_lte: Option<NaiveDate>,
+    pub air_date_lte: Option<Date>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub first_air_date_year: Option<u32>,
     #[serde(rename = "first_air_date.gte", skip_serializing_if = "Option::is_none")]
-    pub first_air_date_gte: Option<NaiveDate>,
+    pub first_air_date_gte: Option<Date>,
     #[serde(rename = "first_air_date.lte", skip_serializing_if = "Option::is_none")]
-    pub first_air_date_lte: Option<NaiveDate>,
+    pub first_air_date_lte: Option<Date>,
     #[serde(rename = "vote_average.gte", skip_serializing_if = "Option::is_none")]
     pub vote_average_gte: Option<f64>,
     #[serde(rename = "vote_average.lte", skip_serializing_if = "Option::is_none")]

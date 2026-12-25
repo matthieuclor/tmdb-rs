@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use time::Date;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Page<T> {
@@ -23,9 +23,9 @@ pub struct Page<T> {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct DateRange {
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub maximum: Option<NaiveDate>,
+    pub maximum: Option<Date>,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub minimum: Option<NaiveDate>,
+    pub minimum: Option<Date>,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]

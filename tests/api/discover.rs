@@ -1,4 +1,4 @@
-use chrono::NaiveDate;
+use time::macros::date;
 use tmdb_rs::{MovieDiscover, TvDiscover};
 use wiremock::{
     Mock, ResponseTemplate,
@@ -31,13 +31,13 @@ async fn uses_the_dotted_parameter_names() {
         .await;
 
     let movies = MovieDiscover {
-        primary_release_date_gte: NaiveDate::from_ymd_opt(2020, 1, 1),
+        primary_release_date_gte: Some(date!(2020 - 01 - 01)),
         with_genres: Some("28|12".to_string()),
         vote_average_gte: Some(7.5),
         ..MovieDiscover::default()
     };
     let tv = TvDiscover {
-        first_air_date_lte: NaiveDate::from_ymd_opt(2010, 12, 31),
+        first_air_date_lte: Some(date!(2010 - 12 - 31)),
         with_networks: Some(49),
         ..TvDiscover::default()
     };

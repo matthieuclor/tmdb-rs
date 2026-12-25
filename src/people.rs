@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::{
     ChangedId, Changes, ChangesQuery, Client, Error, ExternalIds, Gender, Image, Images, Media,
@@ -17,9 +17,9 @@ pub struct Person {
     #[serde(default)]
     pub biography: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub birthday: Option<NaiveDate>,
+    pub birthday: Option<Date>,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub deathday: Option<NaiveDate>,
+    pub deathday: Option<Date>,
     pub place_of_birth: Option<String>,
     #[serde(default)]
     pub gender: Gender,

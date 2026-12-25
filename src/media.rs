@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::Gender;
 
@@ -14,7 +14,7 @@ pub struct MovieSummary {
     #[serde(default)]
     pub overview: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub release_date: Option<NaiveDate>,
+    pub release_date: Option<Date>,
     #[serde(default)]
     pub genre_ids: Vec<u64>,
     pub poster_path: Option<String>,
@@ -44,7 +44,7 @@ pub struct TvSummary {
     #[serde(default)]
     pub overview: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub first_air_date: Option<NaiveDate>,
+    pub first_air_date: Option<Date>,
     #[serde(default)]
     pub origin_country: Vec<String>,
     #[serde(default)]

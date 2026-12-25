@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::{
     AggregateCredits, AlternativeTitle, Certifications, ChangedId, Changes, ChangesQuery, Client,
@@ -24,9 +24,9 @@ pub struct TvSeries {
     #[serde(rename = "type", default)]
     pub kind: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub first_air_date: Option<NaiveDate>,
+    pub first_air_date: Option<Date>,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub last_air_date: Option<NaiveDate>,
+    pub last_air_date: Option<Date>,
     #[serde(default)]
     pub in_production: bool,
     #[serde(default)]
@@ -129,7 +129,7 @@ pub struct SeasonSummary {
     #[serde(default)]
     pub episode_count: u32,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub air_date: Option<NaiveDate>,
+    pub air_date: Option<Date>,
     pub poster_path: Option<String>,
     #[serde(default)]
     pub vote_average: f64,
@@ -150,7 +150,7 @@ pub struct EpisodeSummary {
     pub overview: String,
     pub episode_type: Option<String>,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub air_date: Option<NaiveDate>,
+    pub air_date: Option<Date>,
     #[serde(default)]
     pub production_code: String,
     pub runtime: Option<u32>,

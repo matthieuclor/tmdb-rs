@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::{
     AggregateCredits, Client, Company, Credits, Episode, EpisodeApi, Error, ExternalIds, Images,
@@ -17,7 +17,7 @@ pub struct Season {
     #[serde(default)]
     pub overview: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub air_date: Option<NaiveDate>,
+    pub air_date: Option<Date>,
     pub poster_path: Option<String>,
     #[serde(default)]
     pub vote_average: f64,

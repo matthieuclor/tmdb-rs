@@ -1,7 +1,7 @@
 use std::{error::Error as _, time::Duration};
 
-use chrono::NaiveDate;
 use serde_json::json;
+use time::macros::date;
 use tmdb_rs::{
     ChangesQuery, Client, EpisodeAppend, Error, Media, MovieAppend, PersonAppend, SearchQuery,
     SeasonAppend, TvAppend,
@@ -147,8 +147,8 @@ async fn changes_send_the_date_range() {
         .await;
 
     let query = ChangesQuery {
-        start_date: NaiveDate::from_ymd_opt(2026, 1, 1),
-        end_date: NaiveDate::from_ymd_opt(2026, 1, 14),
+        start_date: Some(date!(2026 - 01 - 01)),
+        end_date: Some(date!(2026 - 01 - 14)),
         page: None,
     };
     client.movies().changes(&query).await.unwrap();

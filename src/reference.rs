@@ -1,16 +1,16 @@
 use std::collections::HashMap;
 
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::{Genre, WatchProvider};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize)]
 pub struct ChangesQuery {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_date: Option<NaiveDate>,
+    pub start_date: Option<Date>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_date: Option<NaiveDate>,
+    pub end_date: Option<Date>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub page: Option<u32>,
 }

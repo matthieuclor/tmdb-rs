@@ -7,7 +7,7 @@ Async Rust client for [The Movie Database (TMDB)](https://www.themoviedb.org/) A
 - Every public read endpoint of the API v3 (116 endpoints): movies, TV series, seasons, episodes, people, collections, companies, networks, search, discover, trending, configuration, certifications, genres, watch providers, keywords, lists, reviews, credits, find, changes
 - Resource-oriented API: `client.movie(11).credits()`, `client.tv(1399).season(1).episode(1).images()`
 - Typed `append_to_response` on movies, series, seasons, episodes and people
-- Dates as `chrono::NaiveDate`, genders as an enum
+- Dates as `time::Date`, genders as an enum
 - Optional response language (`fr-FR`, `en-US`...), applied to every request
 - Configurable timeout, dedicated rate limit error with `Retry-After`
 - `reqwest` with `rustls`, no OpenSSL, and no `reqwest` type in the public API
@@ -107,7 +107,7 @@ Paginated endpoints take a `page: u32` and return `Page<T>`. Endpoints with many
 
 ```rust,no_run
 # async fn example(client: tmdb_rs::Client) -> Result<(), tmdb_rs::Error> {
-use chrono::NaiveDate;
+use time::macros::date;
 use tmdb_rs::{MovieDiscover, SearchQuery, TimeWindow};
 
 let query = SearchQuery { year: Some(1999), ..SearchQuery::new("matrix") };
@@ -115,7 +115,7 @@ let movies = client.search().movies(&query).await?;
 
 let discover = MovieDiscover {
     with_genres: Some("28|12".to_string()),
-    primary_release_date_gte: NaiveDate::from_ymd_opt(2020, 1, 1),
+    primary_release_date_gte: Some(date!(2020-01-01)),
     sort_by: Some("popularity.desc".to_string()),
     ..MovieDiscover::default()
 };

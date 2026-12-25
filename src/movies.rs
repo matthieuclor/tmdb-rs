@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
+use time::Date;
 
 use crate::{
     AlternativeTitle, Certifications, ChangedId, Changes, ChangesQuery, Client, CollectionSummary,
@@ -23,7 +23,7 @@ pub struct Movie {
     #[serde(default)]
     pub status: String,
     #[serde(default, deserialize_with = "crate::serde_helpers::date")]
-    pub release_date: Option<NaiveDate>,
+    pub release_date: Option<Date>,
     pub runtime: Option<u32>,
     #[serde(default)]
     pub budget: u64,

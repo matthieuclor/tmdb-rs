@@ -1,5 +1,5 @@
-use chrono::NaiveDate;
 use serde_json::json;
+use time::macros::date;
 use tmdb_rs::{Error, Gender};
 use wiremock::{Mock, ResponseTemplate, matchers::method};
 
@@ -28,10 +28,7 @@ async fn dates_are_parsed_and_empty_dates_are_none() {
         .map(|movie| movie.release_date)
         .collect();
 
-    assert_eq!(
-        dates,
-        vec![NaiveDate::from_ymd_opt(1999, 10, 15), None, None, None]
-    );
+    assert_eq!(dates, vec![Some(date!(1999 - 10 - 15)), None, None, None]);
 }
 
 #[tokio::test]
